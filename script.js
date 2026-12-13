@@ -32,3 +32,15 @@ let  secondNumber = '';
 let operator = '';
 
 
+const buttonGrid = document.querySelector("#buttons");
+    for(let i = 0; i < 5; i++){
+        const buttonRow = document.createElement("div");
+        buttonRow.className = "row";
+        for (let j = 0; j < 4; j++){
+            const button = document.createElement("button")
+            button.className = "button";
+            buttonRow.appendChild(button);
+        }
+        buttonGrid.appendChild(buttonRow);
+    }
+
