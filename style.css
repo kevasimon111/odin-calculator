@@ -14,7 +14,7 @@
     justify-content: center;
     flex-direction: column;
     width:350px;
-    height:550px;
+    height:490px;
     background-color: darkslategrey;
     margin: 10px;
 }
@@ -30,7 +30,7 @@
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    height: 420px;
+    height: 360px;
     width: 280px;
     margin:5px;
     background-color: dimgrey;
@@ -38,6 +38,7 @@
 }
 
 #display {
+    display:flex;
     border: 2px solid #0000;
     border-radius: 15px;
     -moz-border-radius: 15px;
@@ -45,6 +46,12 @@
     width: 280px;
     height:50px;
     background-color: black;
+    color: white ;
+    font-size: 36px;
+    text-align: center;
+    align-items: center;
+    justify-content:center;
+
 }
 
 .button {
@@ -54,4 +61,6 @@
     border-radius: 50%;
     border: 1px solid black;
     background-color: #222423;
+    color:aliceblue;
+    font-size: 26px;
 }
