@@ -115,7 +115,8 @@ const buttonGrid = document.querySelector("#buttons");
                     button.textContent !== 'AC' &&
                     button.textContent !== 'DEL' &&
                     button.textContent !== '+/-' &&
-                    button.textContent !== '%'
+                    button.textContent !== '%' &&
+                    button.textContent !== '.'
                 ){  
                     displayContainer.textContent = '';                    
                     secondNumber += button.textContent;
@@ -150,16 +151,18 @@ const buttonGrid = document.querySelector("#buttons");
 
                 }
                 else if (button.textContent === '.'){
-                    if (!firstNumber.includes('.')){
+                    if (operator === ''){
+                        if (!firstNumber.includes('.')){
                         firstNumber += '.';
                         displayContainer.textContent = firstNumber;
-                        }
-                    else if (!secondNumber.includes('.')){
+                    }
+                } else {
+                    if (!secondNumber.includes('.')){
                         secondNumber += '.';
                         displayContainer.textContent = secondNumber;
                     }
-                    
-                }
+                }     
+            }
                       
                 else if (button.textContent === '=' && secondNumber !== ''){
                     displayContainer.textContent = '';
