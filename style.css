@@ -2,7 +2,7 @@
     display:flex;
     align-items: center;
     justify-content: center;
-    margin:150px;
+    margin:115px;
 }
 
 .calculator {
@@ -16,7 +16,6 @@
     width:350px;
     height:550px;
     background-color: darkslategrey;
-    margin: 10px;
 }
 .row {
     display:flex;
@@ -63,4 +62,25 @@
     background-color: #222423;
     color:aliceblue;
     font-size: 24px;
+}
+
+.text {
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: sans-serif;
+    font-size: 50px;
+    margin:50px
+}
+.footer {
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: sans-serif;
+    font-size: 18px;
+    margin:1px;
+   
+
 }
