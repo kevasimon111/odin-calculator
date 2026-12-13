@@ -37,6 +37,8 @@ function operate (number, operator, number2) {
         
 }
 
+
+
 const displayContainer = document.querySelector("#display");
       displayContainer.className = "display";
       displayContainer.textContent = '';
@@ -216,6 +218,15 @@ const buttonGrid = document.querySelector("#buttons");
         }
         buttonGrid.appendChild(buttonRow);
     }
+
+document.addEventListener("keydown", (e) => {
+    const key = e.key;
+    const button = [...document.querySelectorAll("button")]
+                .find(btn => btn.textContent === key);
+      if (button){
+        button.click();
+      }          
+})
 
     
    
