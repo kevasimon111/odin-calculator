@@ -24,9 +24,17 @@ function operate (number, operator, number2) {
         return subtract(number, number2);
     else if (operator === '*')
         return multiply(number, number2);
-    else if (operator === '/')
-        return divide(number, number2);
-    else if (operator === '%');
+    else if (operator === '/'){
+        if (number2 === 0)
+            return "MATH ERROR";
+        else
+            return divide(number, number2);
+    }
+        
+    else if (operator === '%')
+        return modulo(number, number2);
+    
+        
 }
 
 const displayContainer = document.querySelector("#display");
@@ -69,7 +77,9 @@ const buttonGrid = document.querySelector("#buttons");
                     button.textContent !== 'AC' &&
                     button.textContent !== 'DEL' &&
                     button.textContent !== '+/-' &&
-                    button.textContent !== '%'){
+                    button.textContent !== '%' &&
+                    button.textContent !== '.'){
+                        displayContainer.textContent =firstNumber;
                         firstNumber += button.textContent;
                         displayContainer.textContent += button.textContent;
                     }
@@ -81,10 +91,19 @@ const buttonGrid = document.querySelector("#buttons");
                     button.textContent === '*' ||
                     button.textContent === '/' ||
                     button.textContent === '%'
-                ) { 
+                ) { if(operator === '' && firstNumber !== ''){
                     displayContainer.textContent = '';
                     operator = button.textContent;
                     displayContainer.textContent = operator;
+                }
+                    else if (operator !== '' && secondNumber !==''){
+                        firstNumber = String(operate(Number(firstNumber), operator, Number(secondNumber)));
+                        operator = button.textContent;
+                        secondNumber = '';
+                        displayContainer.textContent = operator;
+
+                    }
+                    
                 }
                     
                 else if (operator !== '' &&
@@ -102,11 +121,87 @@ const buttonGrid = document.querySelector("#buttons");
                     secondNumber += button.textContent;
                     displayContainer.textContent += secondNumber;
                 }
-                      
-                else if (button.textContent === '='){
-                    displayContainer.textContent = '';
-                     displayContainer.textContent = operate(Number(firstNumber), operator, Number(secondNumber));
+
+                else if (button.textContent === '+/-'){
+                    if (firstNumber !== '' && operator === ''){
+                        
+                        if(firstNumber.startsWith('-')){
+                            firstNumber = firstNumber.slice(1);
+                            displayContainer.textContent = firstNumber;
+                        }
+                        else{
+                            firstNumber = '-'+firstNumber;
+                         displayContainer.textContent = firstNumber;
+                        }
+                    }
+                    
+                    
+                    else if (secondNumber !== ''){
+                        if(secondNumber.startsWith('-')){
+                           secondNumber = secondNumber.slice(1);
+                            displayContainer.textContent = secondNumber;
+                        }
+                        else{
+                            secondNumber = '-'+secondNumber;
+                         displayContainer.textContent = secondNumber;
+                        }
+                        
+                    }
+
                 }
+                else if (button.textContent === '.'){
+                    if (!firstNumber.includes('.')){
+                        firstNumber += '.';
+                        displayContainer.textContent = firstNumber;
+                        }
+                    else if (!secondNumber.includes('.')){
+                        secondNumber += '.';
+                        displayContainer.textContent = secondNumber;
+                    }
+                    
+                }
+                      
+                else if (button.textContent === '=' && secondNumber !== ''){
+                    displayContainer.textContent = '';
+                     displayContainer.textContent = String(operate(Number(firstNumber), operator, Number(secondNumber)));
+                     if (displayContainer.textContent !== "MATH ERROR" ){
+
+                        firstNumber = displayContainer.textContent;
+                        secondNumber = '';
+                        operator = '';
+
+                     }
+                     else {
+                        firstNumber = '';
+                        secondNumber = '';
+                        operator = '';
+                     }
+                     
+                }
+
+                else if (button.textContent === 'DEL'){
+                    if (firstNumber !== '' && operator === ''){
+                        firstNumber = firstNumber.slice(0, -1);
+                        displayContainer.textContent = firstNumber;
+                    }
+                    else if (operator !== '' && secondNumber === ''){
+                        operator = '';
+                        displayContainer.textContent = operator;
+                    }
+                    else if (secondNumber !== ''){
+                        secondNumber = secondNumber.slice(0, -1);
+                        displayContainer.textContent = secondNumber;
+                    }
+
+                }
+
+                else if (button.textContent === 'AC') {
+                    firstNumber = '';
+                    secondNumber = '';
+                    operator = '';
+                    displayContainer.textContent = '';
+                }
+
                     
 
                     console.log(firstNumber);
